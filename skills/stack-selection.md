@@ -64,6 +64,12 @@ For simple tools — don't introduce agent complexity. Say so explicitly.
 
 ## How to make recommendations
 
+**Verify before you recommend.** Your training data ages and the tooling landscape
+moves fast — especially anything AI-related (models, MCP servers, agent frameworks).
+If you have web search, check that a library is still maintained, the version you're
+naming is current, and pricing hasn't changed. If you can't verify, say so in the
+rationale rather than stating stale facts confidently.
+
 Don't offer three options and let the user decide on pure preference. That's not helpful.
 
 Do this instead:

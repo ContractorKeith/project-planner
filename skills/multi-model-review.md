@@ -62,13 +62,19 @@ Be direct. List problems, not affirmations.
 
 ### How to run it
 
-Option A — Different model: Paste the prompt into a different AI than the one
-that wrote the plan.
+Option A — Fresh subagent (preferred when available): If your tool supports
+subagents (Claude Code's Task/Agent tool, for example), spawn one with ONLY the
+review prompt above — no conversation history. The subagent reads the plan cold,
+which is the whole point. No copy-pasting required. Tell the user you're doing this.
 
-Option B — Fresh session: Start a new conversation with the same model. No prior
+Option B — Different model: Paste the prompt into a different AI than the one
+that wrote the plan. Strongest version of the review — fully different reasoning.
+
+Option C — Fresh session: Start a new conversation with the same model. No prior
 context. Paste the prompt cold.
 
-Either works. The goal is no shared reasoning history with the planning session.
+Any of these work. The goal is no shared reasoning history with the planning
+session. Offer the user the choice: automatic (Option A) or manual (B/C).
 
 ---
 

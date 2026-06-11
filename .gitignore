@@ -3,9 +3,12 @@
 outputs/*
 !outputs/.gitkeep
 
-# Local tool settings
-.claude/
+# Local tool settings (committed: .claude/commands/ — local-only settings stay ignored)
+.claude/settings.local.json
 .session/
+
+# Backups of previous planning sessions
+outputs_backup_*/
 
 # Common
 .DS_Store

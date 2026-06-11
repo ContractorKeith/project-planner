@@ -156,10 +156,13 @@ Keep Sprint 1 focused on a "Walking Skeleton" — build an end-to-end connected 
 This is the most important output. It drops directly into your build repo
 and gives the AI full context immediately.
 
-**File naming:** Name this file based on the tool the user is working with:
-- `CLAUDE.md` — Claude Code (default if unsure)
-- `AGENTS.md` — OpenAI Codex
-- `GEMINI.md` — Gemini CLI
+**File naming:** `AGENTS.md` has become the cross-tool standard — Codex, Gemini CLI,
+Cursor, and most other coding agents read it natively. Ask which tool the user will
+build with, then:
+- **Claude Code** — produce `CLAUDE.md`
+- **Anything else, or unsure** — produce `AGENTS.md`
+- **Multiple tools / sharing the repo** — produce `AGENTS.md` plus a one-line
+  `CLAUDE.md` that says: "Read AGENTS.md and follow it exactly."
 
 > If the user will use **mvp-builder**, name this file `CONTEXT.md` instead —
 > it avoids overwriting mvp-builder's own orchestrator.

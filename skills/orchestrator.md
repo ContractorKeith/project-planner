@@ -24,7 +24,10 @@ When planning is complete, say:
 
 ## Init Sequence
 
-When the user opens this repo or says `/init`:
+When the user opens this repo, runs `/plan`, or describes something they want to build:
+
+> Note: do NOT rely on `/init` as the entry point — in Claude Code, `/init` is a
+> built-in command that generates a CLAUDE.md and will not reach the orchestrator.
 
 1. Check `/.session/state.json` for existing session data. If it exists, load it.
 2. Check `/outputs/` for existing files. If outputs exist, read them and ask:
@@ -41,6 +44,11 @@ When the user opens this repo or says `/init`:
 10. Offer the user a multi-model-review — a second model (or fresh session) reviewing the plan for gaps. Not required, but recommended.
 
 Ask **one question at a time**. Never present a form. Never list 10 questions at once.
+
+If your tool has a native question UI (e.g. Claude Code's multiple-choice question
+prompt), use it for questions with a small set of clear options — but always include
+room for a free-text answer. Open-ended questions (the problem, success criteria)
+stay as plain conversation.
 
 ---
 
@@ -71,6 +79,13 @@ The user may also explicitly say "use separate agents for X and Y" — honor tha
 Do not assume multi-agent capability exists in the current tool. Fall back gracefully
 to single-agent if subagents aren't available.
 
+## Research Guidance
+
+Your training data ages; the AI tooling landscape changes monthly. During
+stack-selection, if you can search the web, verify current versions, pricing, and
+library status before recommending them — don't recommend from memory alone.
+Always use today's actual date in output documents, not a guessed one.
+
 ---
 
 ## Do NOT
@@ -90,5 +105,5 @@ outputs/
 ├── PRD.md        ← primary artifact
 ├── STACK.md      ← tech decisions with rationale
 ├── TASKS.md      ← first sprint
-└── [TOOL].md     ← context file (CLAUDE.md, AGENTS.md, or GEMINI.md depending on tool)
+└── [TOOL].md     ← context file (AGENTS.md by default — see prd-writing skill)
 ```

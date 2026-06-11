@@ -4,8 +4,9 @@
 
 A planning-only repo. No code gets written here.
 
-Open it in Claude Code, Codex, or Gemini CLI. Say `/init` or describe what you want to build.
-Walk through a short interview. Walk away with a `/outputs` folder ready to drop into your next repo.
+Open it in Claude Code, Codex, or Gemini CLI. Run `/plan` (Claude Code) or just describe
+what you want to build. Walk through a short interview. Walk away with a `/outputs` folder
+ready to drop into your next repo.
 
 ---
 
@@ -19,8 +20,9 @@ outputs/
 └── [TOOL].md     ← context file for your next repo (named for your AI tool)
 ```
 
-The context file is named based on the tool you're using: `CLAUDE.md` for Claude Code,
-`AGENTS.md` for Codex, `GEMINI.md` for Gemini CLI.
+The context file is named for the tool you'll build with: `CLAUDE.md` for Claude Code,
+`AGENTS.md` for everything else (Codex, Gemini CLI, Cursor, and most coding agents now
+read `AGENTS.md` natively — it's become the cross-tool standard).
 
 Drop `outputs/` into your build repo. Your AI assistant has full context from the
 first message. No re-explaining.
@@ -50,16 +52,20 @@ The core logic is stored in `skills/orchestrator.md`. But you don't need to do a
 
 | Tool | Setup |
 |---|---|
-| Claude Code | Works out of the box — reads `CLAUDE.md` automatically |
+| Claude Code | Works out of the box — reads `CLAUDE.md` automatically, plus a `/plan` command |
 | OpenAI Codex | Works out of the box — reads `AGENTS.md` automatically |
 | Gemini CLI | Works out of the box — reads `GEMINI.md` automatically |
-| Cursor / Windsurf | Works out of the box — governed by `.cursorrules` / `.windsurfrules` |
+| Cursor | Works out of the box — `.cursor/rules/` (legacy `.cursorrules` also included) |
+| Windsurf | Works out of the box — `.windsurf/rules/` (legacy `.windsurfrules` also included) |
 
 **Start a session:**
 ```
-/init
+/plan
 ```
 Or just describe what you want to build. The orchestrator will take it from there.
+
+> Heads up: don't use `/init` in Claude Code — that's a built-in command that
+> generates a CLAUDE.md, not the planning entry point.
 
 ---
 
@@ -67,8 +73,9 @@ Or just describe what you want to build. The orchestrator will take it from ther
 
 ```
 project-planner/
-├── .cursorrules           ← IDE instructions for Cursor
-├── .windsurfrules         ← IDE instructions for Windsurf
+├── .claude/commands/plan.md  ← /plan command for Claude Code
+├── .cursor/rules/         ← IDE instructions for Cursor (+ legacy .cursorrules)
+├── .windsurf/rules/       ← IDE instructions for Windsurf (+ legacy .windsurfrules)
 ├── CLAUDE.md              ← proxy to orchestrator
 ├── GEMINI.md              ← proxy to orchestrator
 ├── AGENTS.md              ← proxy to orchestrator
