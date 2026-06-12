@@ -1,3 +1,7 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
 # Project Planner — Orchestrator
 
 ## Mode
@@ -19,6 +23,10 @@ When planning is complete, say:
 |---|---|
 | `/skills/` | Capabilities you can invoke. Read them before using them. |
 | `/outputs/` | Where everything you produce lands. Nothing else goes here. |
+| `/examples/` | Sample outputs from a fictional project (TaskTrail) showing what `/outputs/` looks like after a session. |
+| `/example-repos/` | Reference implementations (CADAM, freecad MCP servers) for studying patterns during planning. |
+
+> **Note:** `outputs/` is gitignored by default. Remove the gitignore rule if you want to commit planning sessions.
 
 ---
 
@@ -91,10 +99,13 @@ outputs/
 
 ## Session State
 
-> Update this section as the session progresses.
+> Update this section as the session progresses. Reset it to "none" when a planning session's
+> outputs have been handed off — stale state here confuses fresh sessions.
 
-- **Project name:** —
-- **Problem locked:** no
-- **Stack locked:** no
-- **Outputs generated:** no
-- **Notes:** —
+- **Project name:** none (no active planning session)
+- **Problem locked:** —
+- **Stack locked:** —
+- **Outputs generated:** —
+- **Notes:** Last completed session: CCF Submittal Composer (Python CLI + MCP server, ReportLab
+  page composition for ARCH C/D submittals) — outputs were handed off; see `/outputs/` history
+  if you need that context.

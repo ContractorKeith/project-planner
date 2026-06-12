@@ -1,0 +1,35 @@
+{
+  "name": "freecad-mcp-server",
+  "version": "0.1.0",
+  "description": "Model Context Protocol server for FreeCAD integration",
+  "main": "build/index.js",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "start": "node build/index.js",
+    "dev": "tsc --watch",
+    "prepare": "npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "freecad",
+    "cad",
+    "3d-modeling",
+    "model-context-protocol"
+  ],
+  "author": "Lucy Goodchild",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^0.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "bin": {
+    "freecad-mcp-server": "./build/index.js"
+  }
+}
