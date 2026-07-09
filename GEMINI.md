@@ -1,9 +1,5 @@
-# Project Planner
+# Project Planner instructions for non-Claude agents (Codex, Gemini, Grok, etc.)
 
-Interview-driven planning orchestrator. It interviews the user about what they want to build
-and produces a handoff package in `/outputs/` (PRD.md, STACK.md, TASKS.md, tool context file)
-ready to drop into a build repo — see sibling project `mvp-builder` for the build side.
-Planning only: no code, no scaffolding.
+**All project instructions live in [CLAUDE.md](CLAUDE.md). Read that file in full and follow it** — including the core instructions it points to in `skills/orchestrator.md`. Where it says "Claude", read it as "you" (the agent working in this repo).
 
-Read the core instructions in `skills/orchestrator.md` and follow them exactly.
-(`CLAUDE.md` and `AGENTS.md` are pointers to the same file — keep all three in sync.)
+Do not maintain a separate copy of the instructions here. CLAUDE.md is the single source of truth; parallel copies drift out of sync.

@@ -6,4 +6,6 @@ ready to drop into a build repo — see sibling project `mvp-builder` for the bu
 Planning only: no code, no scaffolding.
 
 Read the core instructions in `skills/orchestrator.md` and follow them exactly.
-(`AGENTS.md` and `GEMINI.md` are pointers to the same file — keep all three in sync.)
+
+This file is the single source of truth for agent instructions; `AGENTS.md` and `GEMINI.md`
+are thin pointers here for non-Claude agents.
